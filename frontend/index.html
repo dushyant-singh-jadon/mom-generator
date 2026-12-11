@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Create meeting minutes from a recording on your computer.">
+  <title>MoM Generator | Meeting Minutes</title>
+  <link rel="stylesheet" href="/frontend/styles.css">
+  <script src="/frontend/app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a href="/" class="brand"><span class="brand-mark" aria-hidden="true"></span>MoM Generator</a>
+      <span class="local"><span aria-hidden="true"></span> Local processing</span>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="intro">
+      <h1>Meeting minutes</h1>
+      <p>Turn a meeting recording into transcripts, a summary, and formal minutes.</p>
+    </section>
+    <form class="card upload" id="upload">
+      <h2>Upload a recording</h2>
+      <div class="drop-zone" id="drop-zone">
+        <span class="upload-mark" aria-hidden="true">↑</span>
+        <strong>Drag and drop your recording</strong>
+        <label class="picker">Browse files
+          <input id="audio" type="file" accept=".wav,.mp3,.m4a,.webm,.ogg,.flac,.aac,.mp4,.opus,.wma">
+        </label>
+        <span class="formats">WAV, MP3, M4A, FLAC, and other common formats</span>
+      </div>
+      <div class="upload-actions">
+        <span id="filename" class="filename" aria-live="polite">No file selected</span>
+        <button class="primary" id="generate" type="submit" disabled>Generate Minutes</button>
+      </div>
+      <div id="progress" class="progress" hidden>
+        <span class="spinner" aria-hidden="true"></span>
+        <span id="stage" role="status"></span>
+        <time id="elapsed"></time>
+      </div>
+      <p id="error" class="error" role="alert" hidden></p>
+    </form>
+    <section id="results" class="results" aria-labelledby="results-heading" hidden>
+      <h2 id="results-heading" tabindex="-1">Meeting results</h2>
+      <div class="preview-grid">
+        <section class="card preview">
+          <h3>Transcript</h3>
+          <div class="tabs" role="tablist" aria-label="Transcript language">
+            <button type="button" role="tab" id="original-tab" aria-controls="original" aria-selected="true">Original</button>
+            <button type="button" role="tab" id="english-tab" aria-controls="english" aria-selected="false" tabindex="-1">English</button>
+          </div>
+          <div id="original" class="text-preview" role="tabpanel" aria-labelledby="original-tab" tabindex="0"></div>
+          <div id="english" class="text-preview" role="tabpanel" aria-labelledby="english-tab" tabindex="0" hidden></div>
+        </section>
+        <section class="card preview">
+          <h3>Meeting summary</h3>
+          <div id="summary" class="text-preview summary" tabindex="0" aria-label="Meeting summary text"></div>
+        </section>
+      </div>
+      <section class="card preview">
+        <div class="section-heading">
+          <h3>Minutes of meeting</h3>
+          <a id="open-pdf" target="_blank" rel="noopener">Open PDF in a new tab</a>
+        </div>
+        <iframe id="pdf" title="Minutes of meeting PDF"></iframe>
+      </section>
+      <section class="card preview">
+        <h3>Downloads</h3>
+        <ul id="downloads"></ul>
+      </section>
+    </section>
+    <footer>Recordings and generated files are processed on this computer.</footer>
+  </main>
+</body>
+</html>
